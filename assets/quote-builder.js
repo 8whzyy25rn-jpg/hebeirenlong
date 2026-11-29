@@ -14,6 +14,32 @@
   var whatsappButton = document.getElementById("rfq-whatsapp");
   var country = document.getElementById("rfq-country");
   var rfqText = "";
+  var isArabic = document.documentElement.lang === "ar";
+  var messages = isArabic ? {
+    oneLine: "بند واحد",
+    manyLines: "بنود",
+    keepOne: "أبقِ بنداً واحداً على الأقل في الطلب.",
+    removed: "تم حذف البند.",
+    added: "تمت إضافة بند. أكمل مواصفاته الشرائية.",
+    incomplete: "أكمل الحقول المحددة قبل إنشاء طلب عرض السعر.",
+    prepared: "تم تجهيز الطلب. اختر طريقة الإرسال.",
+    copied: "تم نسخ الطلب إلى الحافظة.",
+    copyFailed: "تعذر النسخ. حدّد نص الطلب يدوياً.",
+    changed: "تغيرت المواصفات. أنشئ طلباً محدثاً قبل الإرسال.",
+    regenerate: "تغيرت المواصفات. أعد إنشاء طلب عرض السعر."
+  } : {
+    oneLine: "line",
+    manyLines: "lines",
+    keepOne: "Keep at least one line item in the request.",
+    removed: "Line removed.",
+    added: "Line added. Complete its buying specification.",
+    incomplete: "Complete the highlighted fields before generating the RFQ.",
+    prepared: "RFQ prepared. Choose how to send it.",
+    copied: "RFQ copied to the clipboard.",
+    copyFailed: "Copy failed. Select the RFQ text manually.",
+    changed: "The specification changed. Generate a fresh RFQ before sending.",
+    regenerate: "Specification changed. Generate the RFQ again."
+  };
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
@@ -29,8 +55,8 @@
     rfqText = "";
     enableActions(false);
     output.classList.add("empty");
-    output.textContent = "Specification changed. Generate the RFQ again.";
-    setStatus("The specification changed. Generate a fresh RFQ before sending.", false);
+    output.textContent = messages.regenerate;
+    setStatus(messages.changed, false);
   }
 
   function fieldsIn(line) {
@@ -41,9 +67,11 @@
     var lines = Array.prototype.slice.call(linesWrap.querySelectorAll(".rfq-line"));
     lines.forEach(function (line, index) {
       var label = line.querySelector(".rfq-line-number");
-      if (label) label.textContent = "Line " + String(index + 1).padStart(2, "0");
+      if (label) label.textContent = (isArabic ? "البند " : "Line ") + String(index + 1).padStart(2, "0");
     });
-    lineCount.textContent = lines.length + (lines.length === 1 ? " line" : " lines");
+    lineCount.textContent = isArabic
+      ? (lines.length === 1 ? messages.oneLine : lines.length + " " + messages.manyLines)
+      : lines.length + " " + (lines.length === 1 ? messages.oneLine : messages.manyLines);
   }
 
   function addLine(focus) {
@@ -90,24 +118,28 @@
     if (!remove) return;
     var lines = linesWrap.querySelectorAll(".rfq-line");
     if (lines.length === 1) {
-      setStatus("Keep at least one line item in the request.", true);
+      setStatus(messages.keepOne, true);
       return;
     }
     remove.closest(".rfq-line").remove();
     updateLineNumbers();
     markDirty();
-    setStatus("Line removed.", false);
+    setStatus(messages.removed, false);
   });
 
   addButton.addEventListener("click", function () {
     addLine(true);
     markDirty();
-    setStatus("Line added. Complete its buying specification.", false);
+    setStatus(messages.added, false);
   });
 
   function value(line, name) {
     var field = line.querySelector('[data-field="' + name + '"]');
-    return field ? field.value.trim() : "";
+    if (!field) return "";
+    if (field.tagName === "SELECT" && field.selectedOptions[0]) {
+      return field.selectedOptions[0].textContent.trim();
+    }
+    return field.value.trim();
   }
 
   function selectedDocuments() {
@@ -146,53 +178,55 @@
     var docs = selectedDocuments();
     var result = [];
 
-    result.push("REQUEST FOR QUOTATION");
-    result.push("Prepared: " + new Intl.DateTimeFormat("en-GB", {
+    result.push(isArabic ? "طلب عرض سعر / REQUEST FOR QUOTATION" : "REQUEST FOR QUOTATION");
+    result.push((isArabic ? "التاريخ: " : "Prepared: ") + new Intl.DateTimeFormat(isArabic ? "ar" : "en-GB", {
       day: "2-digit", month: "short", year: "numeric"
     }).format(new Date()));
     result.push("");
 
     if (buyerCompany || buyerContact || buyerEmail) {
-      result.push("BUYER");
-      if (buyerCompany) result.push("Company: " + buyerCompany);
-      if (buyerContact) result.push("Contact: " + buyerContact);
-      if (buyerEmail) result.push("Email / phone: " + buyerEmail);
+      result.push(isArabic ? "بيانات المشتري" : "BUYER");
+      if (buyerCompany) result.push((isArabic ? "الشركة: " : "Company: ") + buyerCompany);
+      if (buyerContact) result.push((isArabic ? "جهة الاتصال: " : "Contact: ") + buyerContact);
+      if (buyerEmail) result.push((isArabic ? "البريد / الهاتف: " : "Email / phone: ") + buyerEmail);
       result.push("");
     }
 
     if (destinationCountry || destinationPort) {
-      result.push("DELIVERY");
-      if (destinationCountry) result.push("Country: " + destinationCountry);
-      if (destinationPort) result.push("Destination port: " + destinationPort);
+      result.push(isArabic ? "التسليم" : "DELIVERY");
+      if (destinationCountry) result.push((isArabic ? "الدولة: " : "Country: ") + country.selectedOptions[0].textContent.trim());
+      if (destinationPort) result.push((isArabic ? "ميناء الوصول: " : "Destination port: ") + destinationPort);
       result.push("");
     }
 
-    result.push("LINE ITEMS");
+    result.push(isArabic ? "البنود" : "LINE ITEMS");
     lines.forEach(function (line, index) {
-      result.push("Line " + String(index + 1).padStart(2, "0"));
-      result.push("Product group: " + value(line, "product"));
-      result.push("Item / form: " + value(line, "item"));
-      result.push("Size: " + value(line, "size"));
-      result.push("Standard: " + value(line, "standard"));
-      result.push("Material: " + value(line, "material"));
-      result.push("Quantity: " + value(line, "quantity"));
-      if (value(line, "detail")) result.push("Wall / class / facing / ends: " + value(line, "detail"));
+      result.push((isArabic ? "البند " : "Line ") + String(index + 1).padStart(2, "0"));
+      result.push((isArabic ? "مجموعة المنتج: " : "Product group: ") + value(line, "product"));
+      result.push((isArabic ? "الصنف / الشكل: " : "Item / form: ") + value(line, "item"));
+      result.push((isArabic ? "المقاس: " : "Size: ") + value(line, "size"));
+      result.push((isArabic ? "المعيار: " : "Standard: ") + value(line, "standard"));
+      result.push((isArabic ? "المادة: " : "Material: ") + value(line, "material"));
+      result.push((isArabic ? "الكمية: " : "Quantity: ") + value(line, "quantity"));
+      if (value(line, "detail")) result.push((isArabic ? "الجدل / الفئة / الوجه / الأطراف: " : "Wall / class / facing / ends: ") + value(line, "detail"));
       result.push("");
     });
 
     if (docs.length) {
-      result.push("REQUIRED DOCUMENTS");
+      result.push(isArabic ? "المستندات المطلوبة" : "REQUIRED DOCUMENTS");
       docs.forEach(function (doc) { result.push("- " + doc); });
       result.push("");
     }
 
     if (notes) {
-      result.push("NOTES");
+      result.push(isArabic ? "ملاحظات" : "NOTES");
       result.push(notes);
       result.push("");
     }
 
-    result.push("Please review the specification, identify any missing buying details, and confirm availability and commercial terms.");
+    result.push(isArabic
+      ? "يرجى مراجعة المواصفات وتحديد أي تفاصيل شرائية ناقصة وتأكيد التوافر والشروط التجارية."
+      : "Please review the specification, identify any missing buying details, and confirm availability and commercial terms.");
     return result.join("\n");
   }
 
@@ -221,14 +255,14 @@
     event.preventDefault();
     var built = buildText();
     if (!built) {
-      setStatus("Complete the highlighted fields before generating the RFQ.", true);
+      setStatus(messages.incomplete, true);
       return;
     }
     rfqText = built;
     output.textContent = rfqText;
     output.classList.remove("empty");
     enableActions(true);
-    setStatus("RFQ prepared. Choose how to send it.", false);
+    setStatus(messages.prepared, false);
     trackAction("generated");
   });
 
@@ -249,17 +283,17 @@
     if (!rfqText) return;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(rfqText).then(function () {
-        setStatus("RFQ copied to the clipboard.", false);
+        setStatus(messages.copied, false);
         trackAction("copy");
       }).catch(function () {
         var copied = fallbackCopy(rfqText);
-        setStatus(copied ? "RFQ copied to the clipboard." : "Copy failed. Select the RFQ text manually.", !copied);
+        setStatus(copied ? messages.copied : messages.copyFailed, !copied);
         if (copied) trackAction("copy");
       });
       return;
     }
     var copied = fallbackCopy(rfqText);
-    setStatus(copied ? "RFQ copied to the clipboard." : "Copy failed. Select the RFQ text manually.", !copied);
+    setStatus(copied ? messages.copied : messages.copyFailed, !copied);
     if (copied) trackAction("copy");
   });
 

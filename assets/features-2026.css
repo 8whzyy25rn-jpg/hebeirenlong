@@ -643,6 +643,7 @@
 .home2026 .certificate-document {
   position: relative;
   padding: clamp(24px, 4vw, 42px);
+  overflow: hidden;
   border: 1px solid #b6c1bd;
   background: #fff;
   box-shadow: 0 18px 45px rgba(20, 34, 37, .08);
