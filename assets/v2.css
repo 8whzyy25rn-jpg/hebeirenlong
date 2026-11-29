@@ -107,7 +107,11 @@
 }
 
 .v2 .dim {
-  color: #617176;
+  color: #53666b;
+}
+
+.v2 .dim.on-dark {
+  color: #b7c3c0;
 }
 
 .v2 .sechead {
@@ -432,7 +436,7 @@
 }
 
 .v2-secondary span {
-  color: #617176;
+  color: #53666b;
   font-size: .84rem;
 }
 
@@ -650,7 +654,7 @@
   min-height: 500px;
   padding: clamp(28px, 5vw, 58px);
   color: #fff;
-  background: var(--v2-rust);
+  background: #9a3f27;
 }
 
 .v2-case-card h2 {
@@ -658,7 +662,7 @@
 }
 
 .v2-case-card p {
-  color: #f1d9d2;
+  color: #fff4ef;
 }
 
 .v2-eyebrow {
@@ -668,7 +672,7 @@
 }
 
 .v2-case-card .v2-eyebrow {
-  color: #ffd9cd;
+  color: #fff4ef;
 }
 
 .v2-textlink {
@@ -870,7 +874,7 @@
 }
 
 .v2-spec-row b {
-  color: #687a7e;
+  color: #637579;
   font-size: .74rem;
   font-weight: 600;
   letter-spacing: .04em;
@@ -1224,7 +1228,7 @@
 
 .v2-contact-action span {
   display: block;
-  color: #687a7e;
+  color: #637579;
   font-size: .7rem;
   text-transform: uppercase;
   letter-spacing: .05em;
@@ -1257,7 +1261,7 @@
 
 .v2-detail-table th {
   width: 105px;
-  color: #687a7e;
+  color: #637579;
   font-size: .72rem;
   font-weight: 600;
 }
@@ -1279,7 +1283,7 @@
 
 .v2-quote-form .form-head p {
   margin: 0;
-  color: #687a7e;
+  color: #637579;
   font-size: .82rem;
 }
 

@@ -141,3 +141,38 @@
   range.addEventListener('scroll', update, { passive: true });
   update();
 })();
+
+// GA4 conversion events for quote CTAs and direct contact links.
+(function () {
+  if (typeof window.gtag !== 'function') return;
+
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest ? event.target.closest('a[href]') : null;
+    if (!link) return;
+
+    var href = link.getAttribute('href') || '';
+    var method = '';
+    var eventName = 'cta_click';
+
+    if (href.indexOf('https://wa.me/') === 0) {
+      method = 'whatsapp';
+      eventName = 'generate_lead';
+    } else if (href.indexOf('mailto:') === 0) {
+      method = 'email';
+      eventName = 'generate_lead';
+    } else if (href.indexOf('tel:') === 0) {
+      method = 'phone';
+      eventName = 'generate_lead';
+    } else if (href.indexOf('contact.html') !== -1) {
+      method = 'quote_form_click';
+    } else {
+      return;
+    }
+
+    window.gtag('event', eventName, {
+      method: method,
+      link_url: link.href,
+      page_location: window.location.href
+    });
+  });
+})();
