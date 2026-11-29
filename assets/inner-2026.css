@@ -228,6 +228,11 @@
   background: var(--home-white);
 }
 
+.home2026 .facts > .rv {
+  opacity: 1;
+  transform: none;
+}
+
 .home2026 .facts h3 {
   color: var(--home-ink);
   font-family: var(--display);
@@ -236,6 +241,23 @@
 
 .home2026 .facts p {
   color: #536669;
+}
+
+.home2026 .band .facts {
+  border-color: rgba(255, 255, 255, .18);
+  background: rgba(255, 255, 255, .14);
+}
+
+.home2026 .band .facts > div {
+  background: var(--home-ink-soft);
+}
+
+.home2026 .band .facts h3 {
+  color: #fff;
+}
+
+.home2026 .band .facts p {
+  color: #c4cfcc;
 }
 
 .home2026 .data {

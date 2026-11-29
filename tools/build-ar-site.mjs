@@ -9,10 +9,16 @@ const sharedDescription = "مكونات أنابيب ووصلات وفلنجات
 const englishFile = {
   "index.html": "",
   "products.html": "products.html",
+  "quality.html": "quality.html",
+  "insights.html": "insights.html",
+  "case.html": "case.html",
+  "about.html": "about.html",
   "steel-pipes.html": "steel-pipes.html",
   "butt-weld-fittings.html": "butt-weld-fittings.html",
   "flanges.html": "flanges.html",
   "forged-fittings.html": "forged-fittings.html",
+  "pipe-caps.html": "pipe-caps.html",
+  "custom-fabrication.html": "custom-fabrication.html",
   "quote-builder.html": "quote-builder.html",
   "export-process.html": "export-process.html",
   "material-certificate.html": "material-certificate.html",
@@ -53,7 +59,7 @@ function head(file, title, description, image, extraSchema = "") {
 <link rel="stylesheet" href="../assets/motion.css">
 <link rel="stylesheet" href="../assets/v2.css?v=20261129-a11y">
 <link rel="stylesheet" href="../assets/home-2026.css?v=20261129-ar2">
-<link rel="stylesheet" href="../assets/inner-2026.css?v=20261129-ar1">
+<link rel="stylesheet" href="../assets/inner-2026.css?v=20261129-ar4">
 <link rel="stylesheet" href="../assets/features-2026.css?v=20261129-ar2">
 <link rel="stylesheet" href="../assets/arabic-2026.css?v=20261129-ar1">
 <script>document.documentElement.classList.add('anim')</script>
@@ -119,10 +125,10 @@ function header(file) {
     <nav class="main" id="primary-nav" aria-label="التنقل الرئيسي">
       <ul>
         <li><a href="products.html"${file === "products.html" ? ' aria-current="page"' : ""}>المنتجات</a></li>
-        <li><a href="export-process.html"${file === "export-process.html" ? ' aria-current="page"' : ""}>عملية التصدير</a></li>
-        <li><a href="material-certificate.html"${file === "material-certificate.html" ? ' aria-current="page"' : ""}>دليل الشهادة</a></li>
-        <li><a href="uae-pipe-supplier.html"${file === "uae-pipe-supplier.html" ? ' aria-current="page"' : ""}>الإمارات</a></li>
-        <li><a href="saudi-pipe-supplier.html"${file === "saudi-pipe-supplier.html" ? ' aria-current="page"' : ""}>السعودية</a></li>
+        <li><a href="quality.html"${file === "quality.html" ? ' aria-current="page"' : ""}>الجودة</a></li>
+        <li><a href="insights.html"${file === "insights.html" ? ' aria-current="page"' : ""}>ملاحظات فنية</a></li>
+        <li><a href="case.html"${file === "case.html" ? ' aria-current="page"' : ""}>نماذج الطلبات</a></li>
+        <li><a href="about.html"${file === "about.html" ? ' aria-current="page"' : ""}>الشركة</a></li>
         <li><a href="contact.html"${file === "contact.html" ? ' aria-current="page"' : ""}>اتصل بنا</a></li>
       </ul>
     </nav>
@@ -143,6 +149,10 @@ function footer(note = "تُؤكد المواصفات وشروط التسليم 
         <h3>الصفحات</h3>
         <ul>
           <li><a href="products.html">المنتجات</a></li>
+          <li><a href="quality.html">الجودة</a></li>
+          <li><a href="insights.html">ملاحظات فنية</a></li>
+          <li><a href="case.html">نماذج الطلبات</a></li>
+          <li><a href="about.html">الشركة</a></li>
           <li><a href="export-process.html">عملية التصدير</a></li>
           <li><a href="material-certificate.html">دليل الشهادة</a></li>
           <li><a href="contact.html">اتصل بنا</a></li>
@@ -253,11 +263,42 @@ const productData = {
     gallery: [["gallery/forged-tee.webp", "تيه مقبسي مطاوع"], ["gallery/socket-elbow-carbon.webp", "كوع مقبسي من الفولاذ الكربوني"]],
     process: [["الأكواع", "90 و45 درجة، مقبسية أو ملولبة"], ["التيهات", "متساوية ومخفضة"], ["الكوبلنغات", "كاملة ونصفية ومخفضة"], ["الوصلات", "أغطية وسدادات ومجموعات وصل"]],
   },
+  "pipe-caps": {
+    title: "أغطية أنابيب فولاذية حسب الرسم | Renlong",
+    description: "أغطية أنابيب بيضاوية وكروية ومصنعة حسب الرسم من الفولاذ الكربوني والستانلس ستيل.",
+    file: "pipe-caps.html",
+    image: "catalog-v4/pipe-caps.webp",
+    alt: "أغطية أنابيب فولاذية",
+    heading: "أغطية مشكّلة حسب الرسم.",
+    intro: "تُراجع هندسة الغطاء وتفاصيل الحافة والسمك والمادة مقابل متطلبات المشروع قبل الإنتاج.",
+    specs: [["الأشكال", "بيضاوية · كروية · نصف كروية"], ["الأساس", "رسم أو جدول ASME أو مواصفة مشروع"], ["المواد", "فولاذ كربوني · ستانلس · سبائكي"], ["الحافة", "مجهزة حسب الطلب"], ["المستندات", "EN 10204 3.1 مع الطلب"]],
+    gallery: [["gallery/caps-range.webp", "أغطية أنابيب فولاذية"], ["gallery/caps-domed.webp", "أغطية مقببة قبل تجهيز الحافة"]],
+    process: [["الهندسة", "شكل الغطاء والقطر والارتفاع"], ["السماكة", "المتطلبات الاسمية والحد الأدنى"], ["المادة", "الدرجة وتتبع رقم الصهر"], ["الحافة", "تجهيز اللحام وملاحظات الفحص"]],
+  },
+  "custom-fabrication": {
+    title: "فلنجات وتصنيع أنابيب حسب الرسم | Renlong",
+    description: "صفائح أنابيب وفلنجات وقطع مخصصة حسب الرسم، مع مراجعة المادة والتشغيل والفحص قبل العرض.",
+    file: "custom-fabrication.html",
+    image: "catalog-v4/custom-fabrication.webp",
+    alt: "قطعة أنابيب مخصصة حسب الرسم",
+    heading: "قطع خارج الجداول القياسية.",
+    intro: "تُراجع القطع المخصصة من حيث المادة والأبعاد والثقب والتشغيل والوسم والفحص قبل العرض والإنتاج.",
+    specs: [["القطع", "صفائح أنابيب · صفائح عمياء وفاصلة · محاور وحلقات"], ["القطع الخاصة", "كراسي تفريعات ووصلات غير قياسية"], ["المواد", "كربوني · ستانلس · سبائكي"], ["الأساس", "رسم العميل والمواصفة المعتمدة"], ["المستندات", "EN 10204 3.1 مع الطلب"]],
+    gallery: [["gallery/custom-plates.webp", "صفائح مخصصة مثقبة"], ["gallery/custom-hub.webp", "محور فلنجة مخصص"]],
+    process: [["الهندسة", "الأبعاد والثقب والتفاوتات"], ["المادة", "الدرجة والسماكة وتتبع الصهر"], ["التشغيل", "الوجه والثقب والسن والأشكال"], ["الفحص", "الوسم والتقارير ومتطلبات الطرف الثالث"]],
+  },
 };
 
 function productPage(key) {
   const p = productData[key];
-  const quoteCode = key === "steel-pipes" ? "steel-pipe" : key === "butt-weld-fittings" ? "butt-weld" : key === "forged-fittings" ? "forged" : "flange";
+  const quoteCode = {
+    "steel-pipes": "steel-pipe",
+    "butt-weld-fittings": "butt-weld",
+    "flanges": "flange",
+    "forged-fittings": "forged",
+    "pipe-caps": "pipe-cap",
+    "custom-fabrication": "custom",
+  }[key];
   return `${head(p.file, p.title, p.description, "workshop.jpg", {
     "@type": "Product",
     name: p.heading,
@@ -597,6 +638,108 @@ ${footer()}
 </body>
 </html>`;
 
+const quality = `${head("quality.html", "الفحص والاختبار وشهادة EN 10204 3.1 | Renlong", "تغطي مراقبة الجودة الاختبارات الميكانيكية والكيميائية والأبعاد، وتُسلّم شهادة EN 10204 3.1 مع الطلب.", "inspection.jpg")}${header("quality.html")}
+<main>
+  <section class="v2-pagehead"><div class="wrap v2-pagehead-grid"><div><div class="dim">مراقبة الجودة</div><h1>كيف تُفحص كل دفعة.</h1><p>تُصنع الدفعة وفق المعيار المطلوب وتُختبر، وترافق نتائج الفحص الشحنة.</p></div><div class="v2-sidenote">تُحدد الاختبارات والمستندات المطلوبة لكل طلب. الشهادات العامة لا تستبدل متطلبات أمر الشراء.</div></div></section>
+  <section><div class="wrap"><div class="shots">
+    <figure><img src="../assets/img/tee-large.jpg" width="1200" height="900" alt="تيهات مغلفة ومجمعة حسب بند الطلب" loading="lazy" decoding="async"><figcaption>تجميع الوصلات حسب بند الطلب قبل الفحص والشحن.</figcaption></figure>
+    <figure><img src="../assets/img/elbow-carbon.webp" alt="وصلات كربونية مرتبة حسب المقاس والشكل" loading="lazy" decoding="async"><figcaption>ترتيب الوصلات حسب المقاس والشكل قبل التغليف.</figcaption></figure>
+  </div></div></section>
+  <section style="padding-top:0"><div class="wrap"><h2>الفحص والاختبار الداخلي</h2><table class="data" style="margin-top:18px"><thead><tr><th scope="col">الفحص</th><th scope="col">ما يغطيه</th></tr></thead><tbody>
+    <tr><td>اختبار الشد</td><td>مقاومة الشد ومقاومة الخضوع والاستطالة لمادة الدفعة.</td></tr>
+    <tr><td>اختبار الصدم</td><td>طاقة صدم شاربي عندما تتطلبها درجة المادة أو العميل.</td></tr>
+    <tr><td>اختبار الانحناء</td><td>قابلية اللحامات والوصلات المشكّلة للانحناء.</td></tr>
+    <tr><td>الاختبار الهيدروستاتيكي</td><td>إحكام الوصلات والأنابيب تحت الضغط عند الطلب.</td></tr>
+    <tr><td>الموجات فوق الصوتية</td><td>سماكة الجدار في النقاط المطلوبة مقابل الرسم.</td></tr>
+    <tr><td>تحليل الطيف</td><td>التركيب الكيميائي للتأكد من مطابقة الصهر للدرجة المطلوبة.</td></tr>
+  </tbody></table></div></section>
+  <section class="band"><div class="wrap"><div class="sechead"><div class="dim on-dark">المستندات</div><h2>أوراق ترافق البضائع.</h2></div><div class="facts">
+    <div><h3>شهادة اختبار المواد</h3><p>EN 10204 3.1 لكل دفعة مع نتائج كيميائية وميكانيكية ورقم صهر يطابق الوسم.</p></div>
+    <div><h3>تقارير الفحص</h3><p>سجلات الأبعاد والسماكة وتقارير أي اختبار مكتوب في الطلب.</p></div>
+    <div><h3>مستندات الشحن</h3><p>قائمة تعبئة وفاتورة تجارية وشهادة منشأ والوسم المتفق عليه عند الحاجة.</p></div>
+    <div><h3>مستندات الجودة</h3><p>شهادة EN 10204 3.1 وسجلات الفحص مع كل دفعة، ومستندات أخرى عند الطلب.</p></div>
+  </div></div></section>
+  <section id="certificates"><div class="wrap"><div class="sechead"><div class="dim">مستندات الشركة</div><h2>الترخيص والشهادات.</h2><p><a class="v2-textlink" href="material-certificate.html">اقرأ دليل شهادة المواد EN 10204 3.1</a></p></div><div class="docs">
+    <figure><a href="../assets/img/certs/business-license.jpg" target="_blank" rel="noopener"><img src="../assets/img/certs/business-license.jpg" alt="الترخيص التجاري" loading="lazy"></a><figcaption><b>الترخيص التجاري</b></figcaption></figure>
+    <figure><a href="../assets/img/certs/ecm-ce-certificate.jpg" target="_blank" rel="noopener"><img src="../assets/img/certs/ecm-ce-certificate.jpg" alt="شهادة المطابقة" loading="lazy"></a><figcaption><b>شهادة المطابقة</b></figcaption></figure>
+    <figure><a href="../assets/img/certs/iso9001-en-2025.jpg" target="_blank" rel="noopener"><img src="../assets/img/certs/iso9001-en-2025.jpg" alt="شهادة نظام إدارة الجودة، النسخة الإنجليزية" loading="lazy"></a><figcaption><b>شهادة نظام إدارة الجودة، النسخة الإنجليزية</b></figcaption></figure>
+    <figure><a href="../assets/img/certs/iso9001-zh-2025.jpg" target="_blank" rel="noopener"><img src="../assets/img/certs/iso9001-zh-2025.jpg" alt="شهادة نظام إدارة الجودة، النسخة الصينية" loading="lazy"></a><figcaption><b>شهادة نظام إدارة الجودة، النسخة الصينية</b></figcaption></figure>
+    <figure><a href="../assets/img/certs/foreign-trade-registration.jpg" target="_blank" rel="noopener"><img src="../assets/img/certs/foreign-trade-registration.jpg" alt="تسجيل حق التجارة الخارجية" loading="lazy"></a><figcaption><b>تسجيل حق التجارة الخارجية</b></figcaption></figure>
+    <figure><a href="../assets/img/certs/credit-code.jpg" target="_blank" rel="noopener"><img src="../assets/img/certs/credit-code.jpg" alt="شهادة الرمز الائتماني" loading="lazy"></a><figcaption><b>شهادة الرمز الائتماني</b></figcaption></figure>
+  </div></div></section>
+  <section><div class="wrap"><div class="sechead"><div class="dim">الوسم والتغليف</div><h2>كيف تصل البضائع.</h2></div><div class="facts">
+    <div><h3>الوسم</h3><p>المقاس والفئة والدرجة ورقم الصهر على البضاعة، مع علامات العميل والشحن حسب الطلب.</p></div>
+    <div><h3>التغليف</h3><p>على شكل حزم أو صناديق أو منصات، مع معالجة الأخشاب وفق قواعد الوجهة.</p></div>
+    <div><h3>التحميل</h3><p>تحميل من هوانغهوا وموانئ شمال الصين الأخرى مع توحيد مستندات المنتجات.</p></div>
+  </div></div></section>
+  <section class="band tight"><div class="wrap"><div class="sechead"><div class="dim on-dark">الخطوة التالية</div><h2>هل تحتاج اختباراً أو شهادة غير مذكورة؟</h2><p>اذكرها في مرحلة الاستفسار لنؤكد الإمكانية والتكلفة.</p></div><div class="actions"><a class="btn" href="quote-builder.html">أنشئ طلب عرض سعر</a></div></div></section>
+</main>
+${footer("تُسلّم مستندات الجودة مقابل استفسار وطلب محددين.")}
+</body>
+</html>`;
+
+const about = `${head("about.html", "نبذة عن هيبي رينلونغ لتركيبات الأنابيب | Renlong", "تأسست رينلونغ في ينشان، تشانغجو عام 2014 وتصنع الأنابيب والوصلات والفلنجات قرب ميناء هوانغهوا للمشترين الصناعيين.", "workshop.jpg")}${header("about.html")}
+<main>
+  <section class="pagehead"><div class="wrap"><div class="sechead"><div class="dim">الشركة</div><h1>ورشة وصلات في ينشان، خبي.</h1><p>تأسست عام 2014 في ينشان، تشانغجو، إحدى قواعد الأكواع والوصلات في الصين. رأس المال المسجل 36 مليون يوان، والموقع قريب من ميناء هوانغهوا والطرق السريعة والسكك.</p></div></div></section>
+  <section style="padding-top:48px"><div class="wrap"><table class="data"><tbody>
+    <tr><td>الشركة</td><td>Hebei Renlong Pipe Fittings Co., Ltd.</td></tr><tr><td>التأسيس</td><td>سبتمبر 2014</td></tr><tr><td>رأس المال المسجل</td><td>36,000,000 يوان صيني</td></tr><tr><td>الورشة</td><td>طريق يانتا، مقاطعة ينشان، تشانغجو، خبي 061300، الصين</td></tr><tr><td>النطاق</td><td>وصلات لحام تناكبي وحدادة وفلنجات وتصنيع فلنجات حسب الرسم وأغطية وأنابيب وكراسي تفريعات</td></tr><tr><td>أسواق التصدير</td><td>الشرق الأوسط وجنوب شرق آسيا وأفريقيا وأوروبا والأمريكتان، أكثر من 20 دولة</td></tr>
+  </tbody></table></div></section>
+  <section class="tight"><div class="wrap"><div class="shots">
+    <figure><img src="../assets/img/pipe-yard.jpg" width="1200" height="900" alt="أنابيب فولاذية في المخزون" loading="lazy" decoding="async"><figcaption>أنابيب فولاذية.</figcaption></figure>
+    <figure><img src="../assets/img/flange-large.jpg" width="500" height="336" alt="فلنجة فولاذية كبيرة في المخزون" loading="lazy" decoding="async"><figcaption>فلنجات في المخزون.</figcaption></figure>
+    <figure><img src="../assets/img/pipe-galvanized.webp" width="1200" height="900" alt="أنابيب ووصلات مجلفنة مجهزة للتصدير" loading="lazy" decoding="async"><figcaption>أنابيب ووصلات مجلفنة مجهزة للتصدير.</figcaption></figure>
+  </div></div></section>
+  <section><div class="wrap"><div class="sechead"><div class="dim">ماذا تفعل الورشة</div><h2>الإنتاج والتشطيب والفحص في مكان واحد.</h2></div><div class="facts">
+    <div><h3>التشكيل واللحام</h3><p>أكواع وانحناءات وتيهات ومخفضات وأغطية ورؤوس بأنواع تجهيز الأطراف المطلوبة.</p></div>
+    <div><h3>التشغيل والتشطيب</h3><p>تجهيز وثقب الفلنجات، قطع السن وقياسه، والطلاء أو الجلفنة.</p></div>
+    <div><h3>الفحص</h3><p>فحوصات كيميائية وميكانيكية وأبعاد في مختبرنا، تُسجل لكل دفعة.</p></div>
+    <div><h3>التعبئة والشحن</h3><p>وسم وتغليف للشحن البحري وتوحيد المنتجات ضمن مجموعة مستندات واحدة.</p></div>
+  </div></div></section>
+  <section class="band tight"><div class="wrap"><div class="sechead"><div class="dim on-dark">الخطوة التالية</div><h2>تعال بقائمة مقاسات، واخرج بعرض سعر.</h2></div><div class="actions"><a class="btn" href="quote-builder.html">أنشئ طلب عرض سعر</a><a class="btn on-dark" href="export-process.html">شاهد عملية التصدير</a><a class="btn on-dark" href="products.html">استعرض المنتجات</a></div></div></section>
+</main>
+${footer("تُسعّر المواصفات لكل طلب، وتعرض الصور إنتاجاً نموذجياً.")}
+</body>
+</html>`;
+
+const insights = `${head("insights.html", "قائمة التحقق لعرض سعر الأنابيب والوصلات | Renlong", "دليل عملي لبناء قائمة بنود واضحة للأنابيب ووصلات اللحام والفلنجات ووصلات الحدادة.", "workshop.jpg")}${header("insights.html")}
+<main><article>
+  <header class="v2-article-head"><div class="wrap"><div class="v2-article-meta"><span>ملاحظة فنية</span><span>مراجعة 29 نوفمبر 2026</span><span>قراءة 6 دقائق</span></div><h1>ما يحتاجه طلب عرض سعر الوصلات قبل أن يصبح السعر مفيداً.</h1><p class="v2-article-deck">قد يبدو البند مكتملاً ومع ذلك تنقصه تفصيلة تغيّر المادة أو الفحص أو التغليف أو الأساس التجاري.</p></div></header>
+  <div class="wrap v2-article-layout"><div class="v2-article-body">
+    <h2>سعّر الصنف، لا اسم الفئة.</h2><p>عبارة «كوع 90 درجة» ليست وصفاً شرائياً مكتملاً. يمكن لمشترين استخدام الكلمات نفسها مع احتياجات مختلفة في الأبعاد والمعيار والدرجة والاختبارات والتغليف.</p>
+    <blockquote>أسرع عرض ليس أول عرض يُكتب، بل العرض الذي لا يحتاج إلى إعادة بنائه بعد توضيح المواصفة.</blockquote>
+    <h2>استخدم سطراً مستقلاً لكل صنف تسليم.</h2><p>عندما يتغير المقاس أو فئة الضغط أو درجة المادة أو نوع الطرف، أنشئ سطراً جديداً. لا تدمج الاختلافات في بند واحد باسم «حزمة وصلات».</p>
+    <div class="v2-line-example"><span>البند 01</span> · 200 قطعة · كوع 90 درجة نصف قطر طويل · 12 بوصة · ASME B16.9 · ASTM A234 WPB · جدول الأنبوب المطابق يؤكد لاحقاً · الوسم والفحص يؤكدان لاحقاً</div>
+    <p>هذا مثال غير مكتمل؛ وظيفته إظهار الفجوات: جدول الأنبوب والوسم ومتطلبات الفحص ما زالت بحاجة إلى قرار.</p>
+    <h2>الحقول التي تغيّر السعر.</h2><ul class="v2-article-list">
+      <li><strong>شكل المنتج</strong><span>كوع أو تيه أو مخفض أو غطاء أو فلنجة أو أنبوب أو وصلة حدادة.</span></li>
+      <li><strong>المقاس والهندسة</strong><span>NPS أو DN والزاوية ونصف القطر والمقاس المخفض ونوع الوجه أو الطرف.</span></li>
+      <li><strong>المعيار الحاكم</strong><span>مواصفة المشروع ومرجع ASME أو EN وأي متطلب إضافي.</span></li>
+      <li><strong>درجة المادة</strong><span>اذكر الدرجة في كل سطر ولا تفترض درجة واحدة لحزمة مختلطة.</span></li>
+      <li><strong>الكمية والوحدة</strong><span>قطع أو أمتار أو مجموعات، وليس الوزن الإجمالي فقط.</span></li>
+      <li><strong>الفحص والمستندات</strong><span>تقارير الاختبار والوسم وفحص الطرف الثالث.</span></li>
+      <li><strong>التغليف والوجهة</strong><span>التغليف التصديري وميناء الوصول وأي قيد تحميل.</span></li>
+      <li><strong>الأساس التجاري</strong><span>شرط التسليم والعملة وتوقعات التسليم وصلاحية السعر.</span></li>
+    </ul>
+    <h2>اربط الوصلة بالأنبوب.</h2><p>إذا كان الأنبوب مطلوباً وفق جدول محدد، فاذكر ما إذا كانت الوصلة يجب أن تتبعه أو تتبع سماكة مستقلة أو رسماً معتمداً.</p>
+    <h2>افصل المعيار عن متطلب المشروع.</h2><p>يحدد المعيار متطلب المنتج العام، وقد يضيف المشروع وسماً أو فحصاً أو مستندات أو تعليماً للتغليف. كلها تنتمي إلى الاستفسار المفيد.</p>
+    <h2>اجعل الوجهة جزءاً من العرض.</h2><p>تكلفة المنتج وحدها لا تصنع سعراً قابلاً للاستخدام. يحتاج العرض إلى ميناء الوصول وشرط التسليم وافتراض التغليف.</p>
+    <p>المعيار المطلوب والرسم المعتمد ومواصفة الشراء تحكم المنتج النهائي. هذه الملاحظة قائمة تحقق ولا تستبدل تلك المستندات.</p>
+  </div><aside class="v2-aside"><div class="v2-aside-card"><h2>هل قائمة البنود جاهزة؟</h2><p>أرسلها كجدول أو رسم أو رسالة مكتوبة، وسنحدد التفاصيل الناقصة قبل التسعير.</p><a class="btn" href="quote-builder.html">أنشئ طلب عرض سعر</a></div><div class="v2-aside-card"><h2>صفحات المنتجات</h2><p><a class="v2-textlink" href="products.html#butt-welding">وصلات اللحام التناكبي</a></p><p><a class="v2-textlink" href="products.html#flanges">الفلنجات</a></p></div></aside></div>
+</article></main>
+${footer()}
+</body>
+</html>`;
+
+const casePage = `${head("case.html", "نموذج طلب مكونات أنابيب | Renlong", "مثال توضيحي يبين كيفية تنظيم حزمة وصلات وفلنجات مختلطة للعرض والفحص والتغليف.", "workshop.jpg")}${header("case.html")}
+<main>
+  <div class="v2-case-note"><div class="wrap">نموذج توضيحي لمراجعة التصميم. استبدل جميع الحقول بتفاصيل شحنة موثقة قبل النشر.</div></div>
+  <section class="v2-case-hero"><div class="v2-case-copy"><p class="v2-kicker">نموذج طلب · موزع / مخزون</p><h1>قائمة بنود واحدة، أربع مجموعات منتجات.</h1><p>حزمة مختلطة لموزع في الخليج، منظمة حول البند بدلاً من منتج رئيسي واحد.</p></div><div class="v2-case-facts"><div class="v2-case-fact"><span>نوع المشتري</span><strong>موزع أنابيب / مخزون</strong></div><div class="v2-case-fact"><span>النطاق</span><strong>أكواع وتيهات ومخفضات وفلنجات</strong></div><div class="v2-case-fact"><span>المعايير</span><strong>ASME B16.9 · ASME B16.5</strong></div><div class="v2-case-fact"><span>المستندات</span><strong>EN 10204 3.1 لكل بند</strong></div></div></section>
+  <section><div class="wrap v2-case-body"><div><div class="dim">النطاق</div><h2>عرض يبقى مقروءاً بعد نمو الحزمة.</h2><p>في الطلب المختلط يخفي السعر الإجمالي الأماكن التي قد يتغير فيها النطاق: نوع الوصلة وجدول الأنبوب ووجه الفلنجة ودرجة المادة والمستندات.</p><p>يحافظ هذا التصميم على بنية بنود المشتري ويستخدم المعرفات نفسها في العرض والفحص وقائمة التعبئة ومستندات الشحن.</p><table class="v2-detail-table"><tr><th>نطاق الوصلات</th><td>أكواع 90 درجة · تيهات متساوية ومخفضة · مخفضات مركزية</td></tr><tr><th>نطاق الفلنجات</th><td>فلنجات بعنق لحام، وفئات الضغط تؤكد لكل بند</td></tr><tr><th>المواد</th><td>درجات كربونية وستانلس ستيل تؤكد لكل بند</td></tr><tr><th>الفحص</th><td>متطلبات الطلب المحددة تتفق قبل الإنتاج</td></tr><tr><th>التغليف</th><td>تغليف تصديري مع تعريف البنود</td></tr></table><div class="v2-timeline"><div class="v2-timeline-row"><strong>01 · النطاق</strong><span>يرسل المشتري القائمة ويحدد أي متطلبات خاصة بالمشروع.</span></div><div class="v2-timeline-row"><strong>02 · التوضيح</strong><span>تُجمع الأبعاد والدرجات وأنواع الوجوه والفحص والتغليف مرة واحدة.</span></div><div class="v2-timeline-row"><strong>03 · العرض</strong><span>يتبع العرض بنية البنود نفسها ويفصل الأساس التجاري.</span></div><div class="v2-timeline-row"><strong>04 · الشحن</strong><span>تُراجع الوسم والتغليف ومستندات EN 10204 3.1 مقابل النطاق المعتمد.</span></div></div><div class="actions" style="margin-top:28px"><a class="btn" href="quote-builder.html">أرسل قائمة مشابهة</a></div></div><div class="v2-case-image"><img src="../assets/img/custom-flange-stock.jpg" width="1200" height="900" alt="فلنجات وصفائح مخصصة لطلب مختلط" loading="lazy" decoding="async"></div></div></section>
+</main>
+${footer()}
+</body>
+</html>`;
+
 const files = {
   "index.html": home,
   "products.html": products,
@@ -604,6 +747,12 @@ const files = {
   "butt-weld-fittings.html": productPage("butt-weld-fittings"),
   "flanges.html": productPage("flanges"),
   "forged-fittings.html": productPage("forged-fittings"),
+  "pipe-caps.html": productPage("pipe-caps"),
+  "custom-fabrication.html": productPage("custom-fabrication"),
+  "quality.html": quality,
+  "insights.html": insights,
+  "case.html": casePage,
+  "about.html": about,
   "quote-builder.html": quoteBuilder,
   "export-process.html": exportPage,
   "material-certificate.html": certificatePage,
