@@ -35,6 +35,9 @@ function head(file, title, description, image, extraSchema = "") {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+${file === "index.html" ? `<link rel="preconnect" href="https://www.googletagmanager.com">
+<link rel="preload" href="../assets/img/workshop.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-arabic-600.woff2" as="font" type="font/woff2" crossorigin>` : ""}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-M5CLG8P3M8"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-M5CLG8P3M8');</script>
 <title>${title}</title>
@@ -58,7 +61,7 @@ function head(file, title, description, image, extraSchema = "") {
 <link rel="stylesheet" href="../assets/styles.css?v=20261029-ratio">
 <link rel="stylesheet" href="../assets/motion.css">
 <link rel="stylesheet" href="../assets/v2.css?v=20261129-a11y">
-<link rel="stylesheet" href="../assets/home-2026.css?v=20261129-ar2">
+<link rel="stylesheet" href="../assets/home-2026.css?v=20261130-speed1">
 <link rel="stylesheet" href="../assets/inner-2026.css?v=20261129-ar4">
 <link rel="stylesheet" href="../assets/features-2026.css?v=20261129-ar2">
 <link rel="stylesheet" href="../assets/arabic-2026.css?v=20261129-ar1">

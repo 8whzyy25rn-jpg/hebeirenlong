@@ -217,6 +217,11 @@
   object-position: 54% center;
 }
 
+.home2026 .home-hero .motion-line {
+  opacity: 1;
+  transform: none;
+}
+
 .home2026 .home-hero .v2-hero-caption {
   right: 0;
   bottom: 0;
