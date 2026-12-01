@@ -567,6 +567,80 @@
   object-position: center;
 }
 
+.home2026 .dispatch-archive {
+  margin-top: 54px;
+  padding-top: 34px;
+  border-top: 1px solid rgba(255, 255, 255, .2);
+}
+
+.home2026 .dispatch-archive .sechead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr);
+  gap: 36px;
+  align-items: end;
+}
+
+.home2026 .dispatch-archive .sechead h3 {
+  margin: 12px 0 0;
+  color: #fff;
+  font-family: var(--display);
+  font-size: clamp(2.2rem, 3.3vw, 3.5rem);
+  line-height: .95;
+}
+
+.home2026 .dispatch-archive .sechead p {
+  margin: 0;
+  color: #c4cfcc;
+}
+
+.home2026 .dispatch-archive-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2px;
+  margin-top: 30px;
+  background: rgba(255, 255, 255, .14);
+}
+
+.home2026 .dispatch-archive-grid a {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--home-ink-soft);
+}
+
+.home2026 .dispatch-archive-grid img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .45s cubic-bezier(.2, .7, .3, 1), opacity .25s ease;
+}
+
+.home2026 .dispatch-archive-grid a:hover img,
+.home2026 .dispatch-archive-grid a:focus-visible img {
+  transform: scale(1.035);
+  opacity: .9;
+}
+
+.home2026 .dispatch-archive-grid a:focus-visible {
+  outline: 3px solid var(--home-signal);
+  outline-offset: -3px;
+}
+
+.home2026 .dispatch-archive-grid span {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  min-width: 28px;
+  padding: 4px 6px;
+  color: #fff;
+  background: rgba(6, 16, 19, .84);
+  font-size: .64rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
 @media (max-width: 1060px) {
   .home2026 .v2-gallery-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -575,12 +649,21 @@
   .home2026 .docs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .home2026 .dispatch-archive-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 900px) {
   .home2026 .v2-pagehead,
   .home2026 .pagehead {
     padding: 72px 0 56px;
+  }
+
+  .home2026 .dispatch-archive .sechead {
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
 
   .home2026 .v2-pagehead-grid,
@@ -700,6 +783,10 @@
   .home2026 .facts,
   .home2026 .docs {
     grid-template-columns: 1fr;
+  }
+
+  .home2026 .dispatch-archive-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .home2026 .shots figure:first-child {
