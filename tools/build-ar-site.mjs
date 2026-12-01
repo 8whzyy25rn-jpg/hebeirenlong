@@ -65,6 +65,7 @@ ${file === "index.html" ? `<link rel="preconnect" href="https://www.googletagman
 <link rel="stylesheet" href="../assets/inner-2026.css?v=20261129-ar4">
 <link rel="stylesheet" href="../assets/features-2026.css?v=20261129-ar2">
 <link rel="stylesheet" href="../assets/arabic-2026.css?v=20261129-ar1">
+<link rel="stylesheet" href="../assets/forge-2026.css?v=20261201-forge2">
 <script>document.documentElement.classList.add('anim')</script>
 <script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
@@ -109,7 +110,7 @@ ${file === "index.html" ? `<link rel="preconnect" href="https://www.googletagman
 }
 
 function header(file) {
-  return `<body class="v2 home2026 lang-ar">
+  return `<body class="v2 home2026 lang-ar forge2026">
 <div class="topbar" role="region" aria-label="بيانات التواصل">
   <div class="wrap">
     <span>ينشان، تشانغجو، خبي، الصين</span>
