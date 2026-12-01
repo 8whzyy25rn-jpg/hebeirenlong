@@ -460,6 +460,11 @@ const products = `${head("products.html", "المنتجات والمواصفات
     <article class="v2-product" id="flanges"><div class="v2-product-media"><img src="../assets/img/catalog-v4/flanges.webp" width="1600" height="1200" alt="فلنجات فولاذية"><span class="v2-product-label">فلنجات</span></div><div class="v2-product-copy"><div class="dim">الفلنجات</div><h2>النوع وفئة الضغط والمادة في بند واحد.</h2><p>فلنجات WN وSO وBL وملفوفة ولوحية وملولبة، مع ضبط الوجه والمادة والتشطيب.</p><div class="v2-spec-list"><div class="v2-spec-row"><b>الضغط</b><span dir="ltr">Class 150–2500؛ PN6–PN40</span></div><div class="v2-spec-row"><b>المعايير</b><span dir="ltr">ASME B16.5 / B16.47 · EN 1092-1</span></div><div class="v2-spec-row"><b>المواد</b><span dir="ltr">A105 · F304 · F316</span></div><div class="v2-spec-row"><b>الوجه</b><span dir="ltr">RF · FF · RTJ</span></div></div><a class="btn" href="quote-builder.html?product=flange">اطلب عرض سعر</a></div></article>
     <article class="v2-product" id="forged"><div class="v2-product-media"><img src="../assets/img/catalog-v4/forged-fittings.webp" width="1600" height="1200" alt="وصلات حدادة"><span class="v2-product-label">حدادة</span></div><div class="v2-product-copy"><div class="dim">وصلات الحدادة</div><h2>وصلات صغيرة القطر للخطوط عالية الضغط.</h2><p>وصلات مقبسية أو ملولبة مع التحقق من التجويف والسن والوسم.</p><div class="v2-spec-list"><div class="v2-spec-row"><b>المقاس</b><span dir="ltr">1/8"–4"</span></div><div class="v2-spec-row"><b>الفئة</b><span dir="ltr">3000 / 6000 LB</span></div><div class="v2-spec-row"><b>المعيار</b><span dir="ltr">ASME B16.11</span></div><div class="v2-spec-row"><b>المواد</b><span dir="ltr">A105 · F304 · F316</span></div></div><a class="btn" href="quote-builder.html?product=forged">اطلب عرض سعر</a></div></article>
   </div></div></section>
+  <section class="band tight" id="enquiry-routes"><div class="wrap"><div class="sechead"><div class="dim on-dark">مسار الاستفسار</div><h2>ثلاثة مسارات شراء ومراجعة واحدة بنداً بنداً.</h2><p>استخدم المسار المطابق لنطاق الطلب. يبقى كل بند مرتبطاً بصنفه ومواصفته ومتطلبات مستنداته.</p></div><div class="v2-process">
+    <div class="v2-process-step"><span>01 / صنف قياسي</span><h3>أرسل المواصفة</h3><p>اذكر شكل المنتج والمقاس والمعيار والدرجة والكمية وأي فئة ضغط أو جدول أو وجه فلنجة أو تجهيز طرف.</p></div>
+    <div class="v2-process-step"><span>02 / حزمة مختلطة</span><h3>أبقِ كل بند مستقلاً</h3><p>لا تدمج مقاسات أو درجات أو معايير أو متطلبات فحص مختلفة في وصف كتالوجي واحد.</p></div>
+    <div class="v2-process-step"><span>03 / تصنيع حسب الرسم</span><h3>ثبّت إصدار الرسم</h3><p>أرسل إصدار الرسم المعتمد والمادة والسماكة والتفاوتات والوسم ومتطلبات الفحص.</p></div>
+  </div><div class="actions" style="margin-top:32px"><a class="btn" href="quote-builder.html">أنشئ طلب عرض سعر بنداً بنداً</a><a class="btn on-dark" href="custom-fabrication.html">راجع نطاقاً حسب الرسم</a></div></div></section>
   <section class="v2-cta"><div class="wrap v2-cta-grid"><div><h2>حوّل قائمة المشتريات إلى طلب منظم.</h2><p>أضف كل بند بمعياره ومادته وكميته ثم أرسل الطلب من الموقع.</p></div><div class="actions"><a class="btn" href="quote-builder.html">أنشئ طلب عرض سعر</a><a class="btn on-dark" href="contact.html">تواصل مع المبيعات</a></div></div></section>
 </main>
 ${footer()}
@@ -490,6 +495,16 @@ const quoteBuilder = `${head("quote-builder.html", "أنشئ طلب عرض سع�
     </form>
     <aside class="rfq-summary"><h2>الطلب المجهز</h2><p>راجع الرسالة الناتجة. للقوائم الطويلة انسخها أو أرفق جدول الكميات الأصلي بعد فتح البريد أو واتساب.</p><pre class="rfq-output empty" id="rfq-output">أكمل بنداً واحداً على الأقل ثم أنشئ الطلب.</pre><div class="rfq-summary-actions"><button class="btn wide" id="rfq-copy" type="button" disabled>انسخ الطلب</button><button class="btn" id="rfq-email" type="button" disabled>البريد</button><button class="btn on-dark" id="rfq-whatsapp" type="button" disabled>واتساب</button></div><div class="rfq-status" id="rfq-status" role="status" aria-live="polite"></div><p class="rfq-privacy">الخصوصية: تُجهز الأداة الرسالة داخل المتصفح فقط، ولا ترفع البيانات أو تخزنها.</p></aside>
   </div></section>
+  <section id="line-format"><div class="wrap"><div class="sechead"><div class="dim">معيار المراجعة</div><h2>البند الجاهز للمراجعة يقرأ كمواصفة.</h2><p>استخدم سطراً مستقلاً لكل مقاس أو درجة أو معيار أو فئة ضغط أو جدول أو إصدار رسم مختلف. الأمثلة توضح التنسيق فقط؛ ويُؤكد التوافر والسعر والمستندات مقابل الاستفسار الفعلي.</p></div><table class="v2-detail-table">
+    <tr><th>وصلة لحام تناكبي</th><td dir="ltr">90° long-radius elbow · 12 in / DN300 · ASME B16.9 · A234 WPB · SCH40 · 200 pcs</td></tr>
+    <tr><th>فلنجة</th><td dir="ltr">Weld-neck flange · 8 in / DN200 · ASME B16.5 · A105 · Class 150 · RF · 40 pcs</td></tr>
+    <tr><th>غطاء أنبوب</th><td dir="ltr">Pipe cap · 24 in / DN600 · ASME B16.9 · A234 WPB · SCH40 · 12 pcs</td></tr>
+  </table><div class="facts">
+    <div><h3>جاهز للمراجعة</h3><p>يظهر شكل المنتج والمقاس والمعيار والدرجة والكمية وأي تفاصيل الفئة أو الجدول أو الوجه.</p></div>
+    <div><h3>إعادة توضيح</h3><p>إذا غاب تفصيل مطلوب، يُدرج مقابل البند المتأثر قبل تثبيت الشروط التجارية.</p></div>
+    <div><h3>مراجعة رسم مطلوبة</h3><p>للقطع المصنعة حسب الرسم، يُعتمد إصدار الرسم المعتمد قبل الالتزام بالإنتاج وسعر ثابت.</p></div>
+    <div><h3>الأساس التجاري محدد</h3><p>تُذكر وجهة الوصول وشرط التسليم وافتراضات التغليف حتى يمكن مقارنة نطاق التسليم على أساس متسق.</p></div>
+  </div></div></section>
   <section class="v2-cta"><div class="wrap v2-cta-grid"><div><h2>هل لديك جدول كميات جاهز؟</h2><p>أرسل الملف الأصلي مباشرة. منشئ الطلب مناسب للقوائم القصيرة والمستخدمين على الهاتف.</p></div><div class="actions"><a class="btn" href="mailto:renlongguandao@zohomail.cn?subject=RFQ%20with%20line%20list">أرسل بالبريد</a><a class="btn on-dark" href="https://wa.me/8613513483281?text=I%20have%20a%20line%20list%20for%20quotation.">واتساب</a></div></div></section>
 </main>
 <template id="rfq-line-template">
@@ -663,6 +678,12 @@ const quality = `${head("quality.html", "الفحص والاختبار وشها�
     <div><h3>مستندات الشحن</h3><p>قائمة تعبئة وفاتورة تجارية وشهادة منشأ والوسم المتفق عليه عند الحاجة.</p></div>
     <div><h3>مستندات الجودة</h3><p>شهادة EN 10204 3.1 وسجلات الفحص مع كل دفعة، ومستندات أخرى عند الطلب.</p></div>
   </div></div></section>
+  <section id="traceability-chain"><div class="wrap"><div class="sechead"><div class="dim">التتبع</div><h2>التتبع سلسلة مستندات، وليس شهادة منفردة.</h2><p>تكون حزمة المستندات مفيدة عندما يمكن مطابقة بند الطلب وسجل المادة وسجل الفحص والوسم الفيزيائي بعضها ببعض.</p></div><table class="v2-detail-table">
+    <tr><th>بند الطلب</th><td>الصنف والمقاس وفئة الضغط أو الجدول ودرجة المادة والكمية والمعيار.</td></tr>
+    <tr><th>سجل المادة</th><td>رقم الصهر والتركيب الكيميائي والنتائج الميكانيكية للدفعة المرجعية.</td></tr>
+    <tr><th>سجل الفحص</th><td>الاختبارات والقراءات المطلوبة في الطلب، مع مراجعة النتائج مقابل المتطلب المحدد.</td></tr>
+    <tr><th>الوسم والتغليف</th><td>تعريف الصنف ورقم الصهر على البضاعة يطابقان سجل الفحص وقائمة التعبئة.</td></tr>
+  </table><p style="margin-top:22px"><a class="v2-textlink" href="material-certificate.html">اقرأ كيف يتحقق المشتري من شهادة EN 10204 3.1</a></p></div></section>
   <section id="certificates"><div class="wrap"><div class="sechead"><div class="dim">مستندات الشركة</div><h2>الترخيص والشهادات.</h2><p><a class="v2-textlink" href="material-certificate.html">اقرأ دليل شهادة المواد EN 10204 3.1</a></p></div><div class="docs">
     <figure><a href="../assets/img/certs/business-license.jpg" target="_blank" rel="noopener"><img src="../assets/img/certs/business-license.jpg" alt="الترخيص التجاري" loading="lazy"></a><figcaption><b>الترخيص التجاري</b></figcaption></figure>
     <figure><a href="../assets/img/certs/ecm-ce-certificate.jpg" target="_blank" rel="noopener"><img src="../assets/img/certs/ecm-ce-certificate.jpg" alt="شهادة المطابقة" loading="lazy"></a><figcaption><b>شهادة المطابقة</b></figcaption></figure>
