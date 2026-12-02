@@ -1366,8 +1366,8 @@
 /* Motion: one orchestrated page entrance and restrained pointer feedback. */
 
 .v2 .motion-line {
-  opacity: 0;
-  transform: translateY(30px);
+  opacity: 1;
+  transform: none;
 }
 
 .v2.loaded .motion-line {
@@ -1393,8 +1393,8 @@
 }
 
 .v2 .v2-reveal {
-  opacity: 0;
-  transform: translateY(26px);
+  opacity: 1;
+  transform: none;
 }
 
 .v2 .v2-reveal.is-visible {
