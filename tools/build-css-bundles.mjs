@@ -3,6 +3,8 @@ import path from "node:path";
 
 const root = path.resolve(import.meta.dirname, "..");
 const assets = path.join(root, "assets");
+const assetVersion = "20261204c";
+const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 const sources = {
   styles: "styles.css",
@@ -80,11 +82,18 @@ for (const [bundle, bundlePages] of Object.entries(pages)) {
     const file = path.join(root, page);
     let html = fs.readFileSync(file, "utf8");
     const assetPrefix = page.startsWith("ar/") ? "../assets/" : "assets/";
-    const bundleLink = `<link rel="stylesheet" href="${assetPrefix}${bundle}">`;
+    const bundleLink = `<link rel="stylesheet" href="${assetPrefix}${bundle}?v=${assetVersion}">`;
     if (!html.includes(bundleLink)) {
-      const block = html.match(/(?:<link rel="stylesheet" href="(?:\.\.\/)?assets\/[^"]+">\r?\n){4,8}/);
-      if (!block) throw new Error(`Stylesheet block not found in ${page}`);
-      html = html.replace(block[0], `${bundleLink}\n`);
+      const currentBundle = html.match(new RegExp(
+        `<link rel="stylesheet" href="${escapeRegExp(`${assetPrefix}${bundle}`)}(?:\\?v=[^"]*)?">`
+      ));
+      if (currentBundle) {
+        html = html.replace(currentBundle[0], bundleLink);
+      } else {
+        const block = html.match(/(?:<link rel="stylesheet" href="(?:\.\.\/)?assets\/[^"]+">\r?\n){4,8}/);
+        if (!block) throw new Error(`Stylesheet block not found in ${page}`);
+        html = html.replace(block[0], `${bundleLink}\n`);
+      }
     }
 
     html = html.replace(/<link rel="stylesheet" href="(?:\.\.\/)?assets\/[^"]+">\r?\n?/g, (line) => (
