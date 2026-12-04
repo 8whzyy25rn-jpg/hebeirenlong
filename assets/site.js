@@ -163,6 +163,9 @@
     } else if (href.indexOf('tel:') === 0) {
       method = 'phone';
       eventName = 'generate_lead';
+    } else if (href.indexOf('quote-builder.html') !== -1) {
+      method = 'rfq_builder';
+      eventName = 'begin_rfq';
     } else if (href.indexOf('contact.html') !== -1) {
       method = 'quote_form_click';
     } else {

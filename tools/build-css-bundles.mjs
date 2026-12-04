@@ -11,6 +11,7 @@ const sources = {
   home: "home-2026.css",
   inner: "inner-2026.css",
   features: "features-2026.css",
+  arabic: "arabic-2026.css",
   forge: "forge-2026.css",
 };
 
@@ -18,6 +19,7 @@ const variants = {
   "site-base-en-20261202.css": ["styles", "motion", "v2", "home", "inner", "forge"],
   "site-tools-en-20261202.css": ["styles", "motion", "v2", "home", "inner", "features", "forge"],
   "site-home-en-20261202.css": ["styles", "motion", "v2", "home", "features", "forge"],
+  "site-all-ar-20261204.css": ["styles", "motion", "v2", "home", "inner", "features", "arabic", "forge"],
 };
 
 const pages = {
@@ -43,6 +45,26 @@ const pages = {
     "uae-pipe-supplier.html",
   ],
   "site-home-en-20261202.css": ["index.html"],
+  "site-all-ar-20261204.css": [
+    "ar/about.html",
+    "ar/butt-weld-fittings.html",
+    "ar/case.html",
+    "ar/contact.html",
+    "ar/custom-fabrication.html",
+    "ar/export-process.html",
+    "ar/flanges.html",
+    "ar/forged-fittings.html",
+    "ar/index.html",
+    "ar/insights.html",
+    "ar/material-certificate.html",
+    "ar/pipe-caps.html",
+    "ar/products.html",
+    "ar/quality.html",
+    "ar/quote-builder.html",
+    "ar/saudi-pipe-supplier.html",
+    "ar/steel-pipes.html",
+    "ar/uae-pipe-supplier.html",
+  ],
 };
 
 for (const [bundle, keys] of Object.entries(variants)) {
@@ -57,18 +79,19 @@ for (const [bundle, bundlePages] of Object.entries(pages)) {
   for (const page of bundlePages) {
     const file = path.join(root, page);
     let html = fs.readFileSync(file, "utf8");
-    const bundleLink = `<link rel="stylesheet" href="assets/${bundle}">`;
+    const assetPrefix = page.startsWith("ar/") ? "../assets/" : "assets/";
+    const bundleLink = `<link rel="stylesheet" href="${assetPrefix}${bundle}">`;
     if (!html.includes(bundleLink)) {
-      const block = html.match(/(?:<link rel="stylesheet" href="assets\/[^"]+">\r?\n){4,8}/);
+      const block = html.match(/(?:<link rel="stylesheet" href="(?:\.\.\/)?assets\/[^"]+">\r?\n){4,8}/);
       if (!block) throw new Error(`Stylesheet block not found in ${page}`);
       html = html.replace(block[0], `${bundleLink}\n`);
     }
 
-    html = html.replace(/<link rel="stylesheet" href="assets\/[^"]+">\r?\n?/g, (line) => (
+    html = html.replace(/<link rel="stylesheet" href="(?:\.\.\/)?assets\/[^"]+">\r?\n?/g, (line) => (
       line.trim() === bundleLink ? line : ""
     ));
     fs.writeFileSync(file, html, "utf8");
   }
 }
 
-console.log(`Built ${Object.keys(variants).length} English CSS bundles.`);
+console.log(`Built ${Object.keys(variants).length} CSS bundles.`);
